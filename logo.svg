@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo del Taller Virtual de Soporte Técnico">
+<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#F2A93B"/><stop offset="1" stop-color="#B8741C"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2742"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D5E"/><stop offset="1" stop-color="#A3101F"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FD6"/><stop offset="1" stop-color="#173A7A"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9AA7BF"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#9FEFFF"/><stop offset="1" stop-color="#4CC9F0" stop-opacity="0"/></radialGradient>
+<mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><rect x="47.3" y="30.5" width="5.4" height="8.6" fill="#000"/><circle cx="50" cy="40" r="2.5" fill="#000"/></mask></defs>
+<polygon points="50,3 92,27 92,73 50,97 8,73 8,27" fill="url(#f)" stroke="url(#m)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M10.5,28.4 L50,5.9 L89.5,28.4 L89.5,37 L50,14.6 L10.5,37Z" fill="url(#r)"/>
+<path d="M10.5,71.6 L50,94.1 L89.5,71.6 L89.5,64 L50,86.4 L10.5,64Z" fill="url(#b)"/>
+<polygon points="50,90.2 51,92.3 53.3,92.4 51.5,93.8 52.1,96 50,94.7 47.9,96 48.5,93.8 46.7,92.4 49,92.3" fill="#FFF4D6"/>
+<circle cx="50" cy="50" r="26" fill="none" stroke="#4CC9F0" stroke-width="2.4" stroke-dasharray="8.5 4.2" stroke-opacity=".9"/>
+<circle cx="50" cy="50" r="31" fill="none" stroke="#F2A93B" stroke-width=".9" stroke-dasharray="2 5.5" stroke-opacity=".8"/>
+<circle cx="50" cy="50" r="21" fill="url(#c)" opacity=".55"/>
+<circle cx="50" cy="50" r="18.5" fill="#0A0F1C" stroke="#7DE3FF" stroke-opacity=".55" stroke-width="1"/>
+<g transform="rotate(45 50 50)"><rect x="47.6" y="45" width="4.8" height="19" rx="2.4" fill="url(#s)"/><circle cx="50" cy="40" r="7.6" fill="url(#s)" mask="url(#k)"/></g>
+<polygon transform="rotate(-42 50 50)" points="53.5,32 42.5,52 49.5,52 45.5,68 58,46.5 51,46.5" fill="#FFE3A3" stroke="#F2A93B" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

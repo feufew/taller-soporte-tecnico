@@ -869,6 +869,13 @@ body.confondo #av-sky{display:none!important}
 #av-intro .av-intro-t{font:700 clamp(.9em,2.2vw,1.3em) var(--f-display);letter-spacing:.5em;color:#cfe9f5;opacity:0;animation:avFade .6s 1s forwards}
 #av-intro .av-intro-bar{width:min(60vw,320px);height:2px;background:#16213a;overflow:hidden;border-radius:2px}
 #av-intro .av-intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--av-red),var(--or),var(--cy));animation:avLoad 1.5s .2s ease-out forwards}
+#av-intro .av-intro-brand{display:flex;flex-direction:column;align-items:center;gap:.25em;opacity:0;animation:avFade .7s .8s forwards}
+#av-intro .av-intro-brand b{font:700 clamp(2em,6.5vw,3.6em)/1 var(--f-display);letter-spacing:.08em;background:linear-gradient(180deg,#FFF1CF,#F2A93B 60%,#C8741C);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(242,169,59,.35))}
+#av-intro .av-intro-brand span{font:700 clamp(.9em,2.4vw,1.35em) var(--f-display);letter-spacing:.55em;margin-right:-.55em;color:#7DE3FF}
+#av-intro .av-intro-brand em{font-style:normal;font-size:clamp(.55em,1.4vw,.75em);letter-spacing:.18em;text-transform:uppercase;color:#8A97AE;margin-top:.5em}
+#av-intro .av-emblem{width:min(42vw,230px)}
+#av-intro .av-intro-t{font-size:clamp(.6em,1.4vw,.8em)}
+#av-intro .av-intro-bar i{animation-duration:2.8s}
 #av-intro small{font-size:.55em;color:#6f7d96;letter-spacing:.12em}
 @keyframes avDraw{to{stroke-dashoffset:0}}
 @keyframes avFade{to{opacity:1}}
@@ -1092,18 +1099,31 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let uid=0;
 
-/* Emblema propio en SVG: escudo hexagonal + núcleo de energía + rayo (soporte técnico). */
+/* Logo «Escudo del Taller»: escudo hexagonal (rojo arriba, azul abajo, borde dorado),
+   núcleo de energía y una llave inglesa cruzada con un rayo. Diseño original. */
 function emblem(cls){const id='avg'+(++uid);
   return '<svg class="av-emblem '+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-  +'<defs><linearGradient id="'+id+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#F2A93B"/><stop offset="1" stop-color="#C81E2B"/></linearGradient>'
+  +'<defs><linearGradient id="'+id+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#F2A93B"/><stop offset="1" stop-color="#B8741C"/></linearGradient>'
   +'<linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2742"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient>'
-  +'<radialGradient id="'+id+'c"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#9FEFFF"/><stop offset="1" stop-color="#4CC9F0" stop-opacity="0"/></radialGradient></defs>'
-  +'<polygon class="av-hex" points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#'+id+'f)" stroke="url(#'+id+'m)" stroke-width="4" stroke-linejoin="round"/>'
-  +'<polygon points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" fill="none" stroke="#7DE3FF" stroke-opacity=".18" stroke-width="1"/>'
-  +'<g class="av-ring"><circle cx="50" cy="50" r="25" fill="none" stroke="#4CC9F0" stroke-width="2.5" stroke-dasharray="9 4.1" stroke-opacity=".85"/>'
-  +'<circle cx="50" cy="50" r="30" fill="none" stroke="#F2A93B" stroke-width=".8" stroke-dasharray="2 6" stroke-opacity=".7"/></g>'
-  +'<circle class="av-core" cx="50" cy="50" r="18" fill="url(#'+id+'c)"/>'
-  +'<polygon class="av-bolt" points="54,29 40,53 49,53 45,71 61,45 52,45" fill="#FFF4D6" stroke="#F2A93B" stroke-width="1.2" stroke-linejoin="round"/>'
+  +'<linearGradient id="'+id+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D5E"/><stop offset="1" stop-color="#A3101F"/></linearGradient>'
+  +'<linearGradient id="'+id+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FD6"/><stop offset="1" stop-color="#173A7A"/></linearGradient>'
+  +'<linearGradient id="'+id+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9AA7BF"/></linearGradient>'
+  +'<radialGradient id="'+id+'c"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#9FEFFF"/><stop offset="1" stop-color="#4CC9F0" stop-opacity="0"/></radialGradient>'
+  +'<mask id="'+id+'k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><rect x="47.3" y="30.5" width="5.4" height="8.6" fill="#000"/><circle cx="50" cy="40" r="2.5" fill="#000"/></mask></defs>'
+  /* escudo */
+  +'<polygon class="av-hex" points="50,3 92,27 92,73 50,97 8,73 8,27" fill="url(#'+id+'f)" stroke="url(#'+id+'m)" stroke-width="4" stroke-linejoin="round"/>'
+  +'<path d="M10.5,28.4 L50,5.9 L89.5,28.4 L89.5,37 L50,14.6 L10.5,37Z" fill="url(#'+id+'r)"/>'
+  +'<path d="M10.5,71.6 L50,94.1 L89.5,71.6 L89.5,64 L50,86.4 L10.5,64Z" fill="url(#'+id+'b)"/>'
+  +'<polygon points="50,90.2 51,92.3 53.3,92.4 51.5,93.8 52.1,96 50,94.7 47.9,96 48.5,93.8 46.7,92.4 49,92.3" fill="#FFF4D6"/>'
+  /* núcleo de energía */
+  +'<g class="av-ring"><circle cx="50" cy="50" r="26" fill="none" stroke="#4CC9F0" stroke-width="2.4" stroke-dasharray="8.5 4.2" stroke-opacity=".9"/>'
+  +'<circle cx="50" cy="50" r="31" fill="none" stroke="#F2A93B" stroke-width=".9" stroke-dasharray="2 5.5" stroke-opacity=".8"/></g>'
+  +'<circle class="av-core" cx="50" cy="50" r="21" fill="url(#'+id+'c)" opacity=".55"/>'
+  +'<circle cx="50" cy="50" r="18.5" fill="#0A0F1C" stroke="#7DE3FF" stroke-opacity=".55" stroke-width="1"/>'
+  /* herramientas cruzadas: llave inglesa + rayo */
+  +'<g class="av-bolt"><g transform="rotate(45 50 50)"><rect x="47.6" y="45" width="4.8" height="19" rx="2.4" fill="url(#'+id+'s)"/>'
+  +'<circle cx="50" cy="40" r="7.6" fill="url(#'+id+'s)" mask="url(#'+id+'k)"/></g>'
+  +'<polygon transform="rotate(-42 50 50)" points="53.5,32 42.5,52 49.5,52 45.5,68 58,46.5 51,46.5" fill="#FFE3A3" stroke="#F2A93B" stroke-width="1.1" stroke-linejoin="round"/></g>'
   +'</svg>'}
 
 /* Contenedor de GIF: respaldo animado debajo + GIF encima (aparece solo si carga). */
@@ -1154,14 +1174,16 @@ function initSky(){if(C.cielo===false)return;const cv=document.createElement('ca
 /* ---------- introducción de 1,5 s (una vez por sesión) ---------- */
 function intro(){if(!C.intro||reduce())return;try{if(sessionStorage.getItem('av_intro'))return;sessionStorage.setItem('av_intro','1')}catch(e){}
   const d=document.createElement('div');d.id='av-intro';d.setAttribute('role','presentation');
-  d.innerHTML='<div class="av-in">'+emblem()+'<div class="av-intro-t">INICIANDO PROTOCOLO</div><div class="av-intro-bar"><i></i></div><small>Clic o cualquier tecla para saltar</small></div>';
+  d.innerHTML='<div class="av-in">'+emblem()+'<div class="av-intro-brand"><b>TALLER VIRTUAL</b><span>SOPORTE TÉCNICO</span><em>Instituto Suárez · Laboratorio de Informática</em></div><div class="av-intro-t">INICIANDO PROTOCOLO</div><div class="av-intro-bar"><i></i></div><small>Clic o cualquier tecla para saltar</small></div>';
   document.body.appendChild(d);
   const out=()=>{if(d.classList.contains('out'))return;d.classList.add('out');removeEventListener('keydown',out,true);setTimeout(()=>d.remove(),700)};
-  d.onclick=out;addEventListener('keydown',out,true);setTimeout(out,1900)}
+  d.onclick=out;addEventListener('keydown',out,true);setTimeout(out,3200)}
 
 /* marca para la barra superior (CSS variable) */
 const mark='url("data:image/svg+xml,'+encodeURIComponent(emblem().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))+'")';
 document.documentElement.style.setProperty('--av-mark',mark);
+/* icono de la pestaña = logo */
+(function(){const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='data:image/svg+xml,'+encodeURIComponent(emblem().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));document.head.appendChild(l)})();
 
 window.AV={config:C,emblem,slot,rango,ICO,esc};
 /* La app reconstruye el <body> al cargar: el cielo y la intro se agregan después. */
