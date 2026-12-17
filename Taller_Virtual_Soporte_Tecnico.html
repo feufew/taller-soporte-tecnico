@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TALLER VIRTUAL DE SOPORTE TÉCNICO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taller Soporte">
+<script src="pwa.js" defer></script>
 <meta name="description" content="Taller virtual de soporte técnico: diagnóstico de fallas y compatibilidad de componentes, con simuladores, práctica y evaluación.">
 <meta name="theme-color" content="#090D16">
 <!-- Tipografías del tema. Sin internet se usan Bahnschrift / Segoe UI automáticamente. -->
@@ -819,6 +825,10 @@ body.confondo #home{background:linear-gradient(var(--ov),var(--ov)),var(--fondo)
 .av-lock{font-size:.72em;color:var(--mut);display:flex;align-items:center;gap:.5em;margin:-.2em 0 0}
 .av-lock::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:avBlink 1.6s ease-in-out infinite}
 @keyframes avBlink{50%{opacity:.25}}
+.av-dl{display:inline-flex;align-items:center;gap:.5em;flex-wrap:wrap;margin-top:.9em;padding:.55em 1em;border-radius:12px;border:0;background:linear-gradient(180deg,#FFE3A3,#F2A93B);color:#1A1205;box-shadow:0 8px 22px rgba(242,169,59,.3);font-weight:700;font-size:.85em;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.av-dl:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,169,59,.45)}
+.av-dl:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.av-dl small{font-weight:600;color:#5A3D0E;font-size:.8em}
 .av-foot{font-size:.62em;color:var(--mut);letter-spacing:.06em;text-align:center;opacity:.8}
 
 /* ---------- 12. Cielo animado (canvas) ---------- */
@@ -3252,7 +3262,7 @@ function initLeccion(){
       +'<div class="kick">'+esc(CF.kicker||S.saga)+'</div><h1 class="mega">'+fmt(L.titulo)+'</h1><p class="sub">'+fmt(L.sub||'')+'</p>'
       +'<ul class="av-stats">'+(MATS?'<li><b class="av-num">'+String(MATS.length).padStart(2,'0')+'</b><small>Misiones</small></li>':'')
       +(ns?'<li><b class="av-num">'+String(ns).padStart(2,'0')+'</b><small>Simuladores</small></li>':'')
-      +(nq?'<li><b class="av-num">'+nq+'</b><small>Preguntas</small></li>':'')+'</ul></div>'
+      +(nq?'<li><b class="av-num">'+nq+'</b><small>Preguntas</small></li>':'')+'</ul>'+(location.protocol!=='file:'?'<a class="av-dl pwa-inst" href="#" role="button">📲 Instalar como aplicación <small>PC y celular · funciona sin internet</small></a>':'')+'</div>'
       +'<div class="av-hero-media">'+(AVx?AVx.slot('hero'):'')+'</div></header>';
     if(MATS){const sv=getSel();if(selC===null&&sv.c)selC=sv.c;if(selM===null&&sv.m)selM=sv.m;
       const cursos=[...new Set(MATS.map(m=>m.c))];if(cursos.length===1)selC=cursos[0];
